@@ -41,7 +41,7 @@ type Entry = {
  */
 const FRAMES = ["aspect-[3/4]", "aspect-[4/3]", "aspect-[4/5]", "aspect-square", "aspect-[3/4]", "aspect-[4/3]"];
 
-const INSTAGRAM_HANDLE = "@orot.kelim";
+const INSTAGRAM_HANDLE = "@orot.vekelim";
 
 /** Gallery: published projects + sold pieces, newest year first. */
 export default async function GalleryPage() {
@@ -82,7 +82,7 @@ export default async function GalleryPage() {
 
   const instagram =
     parseSocialLinks(content.social_links).find((l) => l.platform.toLowerCase() === "instagram")?.url ||
-    "https://www.instagram.com/orot.kelim/";
+    "https://www.instagram.com/orot.vekelim/";
   const phone = content.whatsapp_number?.trim();
   const email = content.contact_email?.trim();
   const contactLink = "flex min-h-touch items-center transition-colors hover:text-accent";

@@ -2,8 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { type SocialLink } from "@/lib/content";
 
-const INSTAGRAM_HANDLE = "@orot.kelim";
-const INSTAGRAM_FALLBACK = "https://www.instagram.com/orot.kelim/";
+const INSTAGRAM_HANDLE = "@orot.vekelim";
+const INSTAGRAM_FALLBACK = "https://www.instagram.com/orot.vekelim/";
 
 /**
  * The shared footer: a hairline on top, then © on the start side, the legal

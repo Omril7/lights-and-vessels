@@ -42,7 +42,7 @@ export default async function AboutPage() {
       : null;
   const instagram =
     parseSocialLinks(content.social_links).find((l) => l.platform.toLowerCase() === "instagram")?.url ||
-    "https://www.instagram.com/orot.kelim/";
+    "https://www.instagram.com/orot.vekelim/";
 
   return (
     <article className="flex flex-col items-center px-page pt-g-l text-center">
@@ -87,7 +87,7 @@ export default async function AboutPage() {
           dir="ltr"
           className="flex min-h-touch items-center transition-colors hover:text-accent"
         >
-          @orot.kelim
+          @orot.vekelim
         </a>
       </div>
     </article>
