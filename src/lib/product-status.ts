@@ -31,19 +31,15 @@ export function isComingSoon(p: Pick<Product, "status">): boolean {
   return p.status === "COMING_SOON";
 }
 
-/** "03" — one-of-a-kind pieces are numbered with two digits. */
+/** "03" — admin-only reference number for one-of-a-kind pieces. */
 export function pieceLabel(n: number): string {
   return String(n).padStart(2, "0");
 }
 
 /**
- * The name shown everywhere: one-of-a-kind pieces get their number appended
- * ("פמוט 03"); everything else uses the plain name.
+ * The name shown on the site. No piece numbers on the storefront (design
+ * rule); the number stays an admin-only reference (see pieceLabel).
  */
-export function displayName(
-  p: Pick<Product, "name_he" | "name_en" | "isUnique" | "pieceNumber">,
-  locale: string
-): string {
-  const name = localize(p, "name", locale);
-  return p.isUnique && p.pieceNumber != null ? `${name} ${pieceLabel(p.pieceNumber)}` : name;
+export function displayName(p: Pick<Product, "name_he" | "name_en">, locale: string): string {
+  return localize(p, "name", locale);
 }

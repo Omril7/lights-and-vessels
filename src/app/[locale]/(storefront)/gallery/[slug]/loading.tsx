@@ -1,18 +1,14 @@
 import { Skeleton, LoadingLabel } from "@/components/ui/Skeleton";
-import { LinesSkeleton } from "@/components/storefront/PageSkeletons";
 
-/** Gallery project: centred title + year, text, photos in one column. */
+/** Gallery project: photos and the narrow text column. */
 export default function GalleryProjectLoading() {
   return (
-    <div className="paper-grain px-5 pb-10 pt-12 sm:px-[5vw]">
+    <div className="flex flex-col gap-10 px-page pb-[120px] pt-8 min-[820px]:flex-row-reverse min-[820px]:items-start min-[820px]:gap-16">
       <LoadingLabel />
-      <div className="mx-auto flex w-[min(720px,100%)] flex-col gap-10">
-        <div className="flex flex-col items-center gap-3">
-          <Skeleton className="h-12 w-64 max-w-full" />
-          <Skeleton className="h-4 w-12" />
-        </div>
-        <LinesSkeleton lines={4} />
-        <Skeleton className="aspect-[4/5] w-full" />
+      <Skeleton className="aspect-[4/5] w-full min-w-0 flex-1" />
+      <div className="flex flex-col gap-3 min-[820px]:w-[var(--pdp-info-width)] min-[820px]:shrink-0 min-[820px]:pt-6">
+        <Skeleton className="h-10 w-56" />
+        <Skeleton className="h-3 w-16" />
       </div>
     </div>
   );

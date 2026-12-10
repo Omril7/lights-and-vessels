@@ -7,9 +7,9 @@ import { LEGAL_PAGES, type LegalContent, type LegalPageId } from "@/lib/legal";
 import { whatsappUrl, cn } from "@/lib/utils";
 
 /**
- * Legal document layout: switcher between the five documents, title + date,
- * hairline-separated sections, and a contact block that links straight to
- * WhatsApp / email.
+ * Legal document (no mockup — built from the design system): one text column
+ * of at most 75 characters, a quiet switcher between the documents, the title,
+ * hairline-separated sections and a contact row.
  */
 export async function LegalPage({
   page,
@@ -26,18 +26,18 @@ export async function LegalPage({
   const content = await getSiteContent({ locale });
 
   return (
-    <div className="paper-grain px-5 pb-16 pt-10 sm:px-[5vw] md:pt-14">
-      <div className="mx-auto w-[min(46rem,100%)]">
+    <div className="px-page pt-12">
+      <div className="mx-auto w-full max-w-[var(--measure)]">
         {/* Document switcher */}
-        <nav aria-label={t("documents")} className="flex flex-wrap gap-2">
+        <nav aria-label={t("documents")} className="-mx-1.5 flex flex-wrap gap-x-1.5">
           {LEGAL_PAGES.map((p) => (
             <Link
               key={p}
               href={`/legal/${p}`}
               aria-current={p === page ? "page" : undefined}
               className={cn(
-                "flex min-h-[40px] items-center border px-3.5 text-sm font-light transition-colors",
-                p === page ? "border-ink bg-ink text-cream" : "border-stone text-ink hover:border-ink"
+                "flex min-h-touch items-center px-1.5 text-ui underline-offset-[5px] transition-colors hover:text-accent",
+                p === page ? "underline" : ""
               )}
             >
               {tFooter(p)}
@@ -45,20 +45,20 @@ export async function LegalPage({
           ))}
         </nav>
 
-        <header className="mt-12 border-b border-stone pb-8">
-          <h1 className="font-serif text-4xl leading-tight text-ink md:text-5xl">{title}</h1>
+        <header className="mt-g-l border-b border-ink pb-8">
+          <h1 className="font-serif text-title font-light">{title}</h1>
           {lastUpdated && (
-            <p className="mt-3 text-xs tracking-[0.04em] text-charcoal/65">
+            <p className="mt-3 text-meta text-ink-soft">
               {t("lastUpdated")}
               {lastUpdated}
             </p>
           )}
-          {intro && <p className="mt-5 text-base font-light leading-relaxed text-ink-2">{intro}</p>}
+          {intro && <p className="mt-5 text-body">{intro}</p>}
         </header>
 
         <div className="legal-prose">
           {sections.map((s, i) => (
-            <section key={i} className="border-b border-stone py-8">
+            <section key={i} className="border-b border-hairline py-8">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
@@ -80,14 +80,14 @@ export async function LegalPage({
 
         {/* Contact */}
         <div className="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-serif text-xl text-ink">{t("question")}</p>
+          <p className="font-serif text-name">{t("question")}</p>
           <div className="flex flex-wrap gap-2.5">
             {content.whatsapp_number && (
               <a
                 href={whatsappUrl(content.whatsapp_number)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ink flex min-h-[44px] items-center border-[1.5px] border-stamp px-5 text-sm font-bold text-stamp transition-opacity hover:opacity-70"
+                className="flex min-h-12 items-center border border-ink px-10 text-ui transition-colors hover:bg-ink hover:text-paper"
               >
                 {t("whatsapp")}
               </a>
@@ -95,7 +95,7 @@ export async function LegalPage({
             {content.contact_email && (
               <a
                 href={`mailto:${content.contact_email}`}
-                className="ink flex min-h-[44px] items-center border-[1.5px] border-stamp px-5 text-sm font-bold text-stamp transition-opacity hover:opacity-70"
+                className="flex min-h-12 items-center border border-ink px-10 text-ui transition-colors hover:bg-ink hover:text-paper"
               >
                 {t("email")}
               </a>

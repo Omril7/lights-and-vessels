@@ -1,19 +1,24 @@
 import { Skeleton, LoadingLabel } from "@/components/ui/Skeleton";
-import { LinesSkeleton } from "@/components/storefront/PageSkeletons";
+import { CardGridSkeleton } from "@/components/storefront/PageSkeletons";
 
-/** Fallback for storefront pages without their own skeleton: title + text column. */
-export default function StorefrontLoading() {
+/** Home + Store: the hero, the tagline row, filters and the product grid. */
+export default function HomeLoading() {
   return (
-    <div className="paper-grain px-5 pb-16 pt-12 sm:px-[5vw] md:pt-16">
+    <>
       <LoadingLabel />
-      <div className="mx-auto w-[min(46rem,100%)]">
-        <Skeleton className="h-11 w-2/3 md:h-12" />
-        <LinesSkeleton lines={2} className="mt-6 max-w-xl" />
-        <div className="mt-10 space-y-8 border-t border-stone pt-8">
-          <LinesSkeleton lines={4} />
-          <LinesSkeleton lines={3} />
+      <div id="home-hero" className="aspect-video min-h-[320px] w-full bg-ink" />
+      <div className="px-page">
+        <div className="flex items-baseline justify-between gap-g-m border-b border-hairline pb-5 pt-4">
+          <Skeleton className="h-8 w-72 max-w-[60%]" />
+          <Skeleton className="h-3 w-48" />
         </div>
+        <div className="flex gap-3 pb-8 pt-10">
+          {["w-8", "w-10", "w-12", "w-12", "w-12"].map((w, i) => (
+            <Skeleton key={i} className={`h-5 ${w}`} />
+          ))}
+        </div>
+        <CardGridSkeleton count={6} />
       </div>
-    </div>
+    </>
   );
 }

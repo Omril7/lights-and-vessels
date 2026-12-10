@@ -10,15 +10,18 @@ function WhatsAppGlyph({ className }: { className?: string }) {
 
 /**
  * Fixed WhatsApp button — bottom-right, opposite the accessibility button.
- * Same small ink square as that button (follows the colour theme); the label
- * slides out on hover / keyboard focus.
+ * Same square as that button: white with a 1px ink outline, filling with ink
+ * on hover (the design system's outline button). The label slides out on
+ * hover / keyboard focus.
  */
 export function WhatsAppButton({
   number,
   message,
+  label,
 }: {
   number: string;
   message: string;
+  label: string;
 }) {
   if (!number) return null;
   return (
@@ -26,14 +29,13 @@ export function WhatsAppButton({
       href={whatsappUrl(number, message)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="פתיחת שיחה בוואטסאפ"
-      className="group fixed bottom-4 right-4 z-[80] flex h-11 items-center bg-ink text-cream transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+      className="group fixed bottom-4 right-4 z-[80] flex h-11 items-center border border-ink bg-paper text-ink transition-colors hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper"
     >
-      <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-light transition-all duration-300 ease-grace group-hover:max-w-[10rem] group-hover:ps-4 group-focus-visible:max-w-[10rem] group-focus-visible:ps-4">
-        כתבו לי בוואטסאפ
+      <span className="max-w-0 overflow-hidden whitespace-nowrap text-ui transition-all duration-300 ease-grace group-hover:max-w-[12rem] group-hover:ps-4 group-focus-visible:max-w-[12rem] group-focus-visible:ps-4">
+        {label}
       </span>
       <span className="flex h-11 w-11 shrink-0 items-center justify-center">
-        <WhatsAppGlyph className="h-[1.3rem] w-[1.3rem]" />
+        <WhatsAppGlyph className="h-5 w-5" />
       </span>
     </a>
   );

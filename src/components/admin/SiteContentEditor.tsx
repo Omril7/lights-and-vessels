@@ -93,6 +93,11 @@ export function SiteContentEditor({
     });
 
   async function save() {
+    const missing = fields.filter((f) => f.required && fieldIsEmpty(values, f.key, "he"));
+    if (missing.length > 0) {
+      toast.error(`חסר שדה חובה: ${missing.map((f) => f.label).join(", ")}`);
+      return;
+    }
     setSaving(true);
     try {
       const res = await fetch("/api/site-content", {
@@ -297,6 +302,11 @@ function FieldBlock({
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm font-medium text-ink">{label}</span>
+            {field.required && lang === "he" && (
+              <span className={empty ? "bg-accent/10 px-1.5 text-[0.7rem] text-accent" : "text-[0.7rem] text-charcoal/60"}>
+                חובה
+              </span>
+            )}
             {changed && <span className="bg-accent/10 px-1.5 text-[0.7rem] text-accent">שונה</span>}
             {empty && field.ifEmpty && (
               <span className="bg-charcoal/[0.07] px-1.5 text-[0.7rem] text-charcoal/70">

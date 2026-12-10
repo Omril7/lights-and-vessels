@@ -1,28 +1,31 @@
 import { Skeleton, LoadingLabel } from "@/components/ui/Skeleton";
-import { LinesSkeleton } from "@/components/storefront/PageSkeletons";
 
-/** Product: centred square photo, thumbnails, name, spec line, stamp buttons. */
+/** Product: large photos, the 400px info column with the buy bar and accordion. */
 export default function ProductLoading() {
   return (
-    <div className="paper-grain px-5 pb-10 pt-8 sm:px-[5vw]">
+    <div className="flex flex-col gap-10 px-page pb-[120px] pt-8 min-[820px]:flex-row-reverse min-[820px]:items-start min-[820px]:gap-16">
       <LoadingLabel />
-      <div className="mx-auto flex w-[min(480px,100%)] flex-col gap-3">
-        <Skeleton className="aspect-square w-full" />
-        <div className="flex gap-2">
-          <Skeleton className="h-14 w-14" />
-          <Skeleton className="h-14 w-14" />
+      <div className="flex min-w-0 flex-1 flex-col gap-4">
+        <Skeleton className="aspect-[4/5] w-full" />
+        <div className="grid grid-cols-2 gap-4">
+          <Skeleton className="aspect-[4/5] w-full" />
+          <Skeleton className="aspect-[4/5] w-full" />
         </div>
-        <div className="flex flex-col items-center gap-2.5 pb-0.5 pt-1.5">
-          <Skeleton className="h-12 w-48" />
-          <Skeleton className="h-3 w-72 max-w-full" />
+      </div>
+      <div className="flex flex-col gap-7 min-[820px]:w-[var(--pdp-info-width)] min-[820px]:shrink-0 min-[820px]:pt-6">
+        <div className="flex flex-col gap-2">
+          <Skeleton className="h-10 w-56" />
+          <Skeleton className="h-4 w-16" />
         </div>
-        {/* stamp outlines in the stamp colour, faded */}
-        <div className="h-[72px] w-full border-2 border-stamp/25" />
-        <div className="flex gap-2.5">
-          <div className="h-11 flex-1 border-[1.5px] border-stamp/25" />
-          <div className="h-11 flex-1 border-[1.5px] border-stamp/25" />
+        <Skeleton className="h-4 w-4/5" />
+        <div className="min-h-btn w-full bg-ink/10" />
+        <div className="border-t border-ink">
+          {[0, 1, 2, 3].map((r) => (
+            <div key={r} className="flex min-h-btn items-center border-b border-hairline">
+              <Skeleton className={r % 2 ? "h-4 w-24" : "h-4 w-16"} />
+            </div>
+          ))}
         </div>
-        <LinesSkeleton lines={4} className="mt-10" />
       </div>
     </div>
   );

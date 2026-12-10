@@ -5,10 +5,10 @@ type Variant = "primary" | "outline" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-sans font-medium transition-all duration-300 ease-grace disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream";
+  "inline-flex items-center justify-center gap-2 font-sans font-normal tracking-[0.04em] transition-all duration-300 ease-grace disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-charcoal text-cream hover:bg-ink",
+  primary: "bg-ink text-cream hover:bg-ink/90",
   outline:
     "border border-charcoal/40 text-charcoal hover:border-charcoal hover:bg-charcoal/[0.04]",
   ghost: "text-charcoal hover:bg-charcoal/[0.06]",

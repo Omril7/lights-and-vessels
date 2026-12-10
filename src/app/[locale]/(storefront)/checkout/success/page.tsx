@@ -26,7 +26,7 @@ export default async function CheckoutSuccessPage({
       <div className="mx-auto max-w-editorial px-5 py-40 text-center">
         <h1 className="font-serif text-3xl text-ink">{t("orderNotFound")}</h1>
         <p className="mt-3 text-charcoal/70">{t("orderNotFoundMessage")}</p>
-        <Link href="/shop" className="mt-6 inline-block text-copper underline-offset-4 hover:underline">{t("backToShop")}</Link>
+        <Link href="/#shop" className="mt-6 inline-block text-copper underline-offset-4 hover:underline">{t("backToShop")}</Link>
       </div>
     );
   }
@@ -105,7 +105,7 @@ export default async function CheckoutSuccessPage({
       </div>
 
       <div className="mt-8 text-center">
-        <Link href="/shop" className="text-charcoal/70 underline-offset-4 hover:text-ink hover:underline">
+        <Link href="/#shop" className="text-charcoal/70 underline-offset-4 hover:text-ink hover:underline">
           {t("continueShopping")}
         </Link>
       </div>

@@ -3,120 +3,129 @@
 import Image from "next/image";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCart, cartCount } from "@/lib/cart";
 import { cn } from "@/lib/utils";
-import { LanguageSwitcher } from "@/components/storefront/LanguageSwitcher";
-import { ThemeSwitcher } from "@/components/storefront/ThemeSwitcher";
 
 /**
- * Site header: logo (back to the entry page) on the start side, the three
- * doors + cart on the end side. Sticky, on the page's paper colour, with a
- * hairline underneath.
+ * The shared three-part header: menu · logo · cart / EN, 88px, no line under it.
+ * On Home it sits over the hero photo (white text, white logo at 64px);
+ * everywhere else it's ink on white with the ink logo at 48px.
+ * Below 820px the menu folds into a button and the logo stays centred.
  */
 export function Navbar() {
   const t = useTranslations("nav");
+  const locale = useLocale();
   const pathname = usePathname();
   const items = useCart((s) => s.items);
   const openCart = useCart((s) => s.openCart);
   const [count, setCount] = useState(0);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
+  const onHero = pathname === "/";
+  const otherLocale = locale === "he" ? "en" : "he";
+
+  // The store lives on Home (#shop); product pages count as the store too.
   const links = [
-    { href: "/shop", label: t("shop") },
-    { href: "/gallery", label: t("gallery") },
-    { href: "/about", label: t("about") },
+    { href: "/#shop", label: t("shop"), active: pathname === "/" || pathname.startsWith("/shop") },
+    { href: "/gallery", label: t("gallery"), active: pathname.startsWith("/gallery") },
+    { href: "/about", label: t("about"), active: pathname.startsWith("/about") },
   ];
-  const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
 
-  // Avoid hydration mismatch — cart is persisted client-side.
+  // Cart is persisted client-side — read it after mount to avoid a hydration mismatch.
   useEffect(() => setCount(cartCount(items)), [items]);
-  useEffect(() => setMobileOpen(false), [pathname]);
+  useEffect(() => setOpen(false), [pathname]);
 
-  const cartButton = (
-    <button
-      type="button"
-      onClick={openCart}
-      aria-label={t("cartLabel")}
-      className="transition-colors hover:text-accent"
+  const tone = onHero ? "text-on-photo" : "text-ink";
+  // On the hero the text sits 8px from the top of its 44px target (as drawn),
+  // level with the top of the 64px logo; elsewhere it's centred in the 88px row.
+  const linkCls = cn(
+    "flex min-h-touch transition-colors hover:text-accent",
+    onHero ? "on-photo-focus items-start pt-2" : "items-center",
+    tone
+  );
+
+  const menu = links.map((l) => (
+    <Link
+      key={l.href}
+      href={l.href}
+      aria-current={l.active ? "page" : undefined}
+      className={cn(linkCls, l.active && "underline underline-offset-[5px]")}
     >
-      {t("cart", { count })}
-    </button>
+      {l.label}
+    </Link>
+  ));
+
+  const end = (
+    <div className={cn("flex gap-2.5 justify-self-end", onHero ? "items-start" : "items-center", tone)}>
+      <button type="button" onClick={openCart} className={linkCls}>
+        {t("cart", { count })}
+      </button>
+      <span aria-hidden className={onHero ? "pt-2" : undefined}>
+        /
+      </span>
+      <Link
+        href={pathname}
+        locale={otherLocale}
+        lang={otherLocale}
+        dir={otherLocale === "en" ? "ltr" : "rtl"}
+        className={linkCls}
+      >
+        {otherLocale === "en" ? "EN" : "עב"}
+      </Link>
+    </div>
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-stone bg-cream">
-      <nav className="flex items-center justify-between gap-4 px-5 py-4 sm:px-[5vw]">
-        <Link href="/" aria-label={t("backToEntry")} className="flex items-center">
+    <header
+      className={cn(
+        "z-40 text-ui font-light",
+        onHero ? "absolute inset-x-0 top-0 px-page-home pt-g-m" : "relative px-page"
+      )}
+    >
+      <div
+        className={cn(
+          "grid grid-cols-[1fr_auto_1fr] gap-4",
+          onHero ? "items-start" : "h-header items-center"
+        )}
+      >
+        {/* Start: menu (desktop) / menu button (mobile) */}
+        <nav aria-label={t("mainNav")} className="justify-self-start">
+          <div className="hidden gap-[22px] min-[820px]:flex">{menu}</div>
+          <button
+            type="button"
+            className={cn(linkCls, "min-[820px]:hidden")}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {t("menu")}
+          </button>
+        </nav>
+
+        <Link href="/" aria-label={t("home")} className={cn("flex justify-self-center", onHero && "on-photo-focus")}>
           <Image
-            src="/logo-2169x1282-black.png"
+            src={onHero ? "/logo-white.png" : "/logo-ink.png"}
             alt={t("logoAlt")}
-            width={120}
-            height={71}
-            className="brand-logo h-[34px] w-auto"
+            width={505}
+            height={312}
             priority
+            className={cn(
+              "block w-auto",
+              onHero ? "h-[48px] min-[820px]:h-[var(--logo-h-hero)]" : "h-[40px] min-[820px]:h-[var(--logo-h)]"
+            )}
           />
         </Link>
 
-        {/* Desktop */}
-        <div className="hidden items-center gap-7 text-[0.95rem] font-light md:flex">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={isActive(l.href) ? "page" : undefined}
-              className={cn(
-                "transition-colors hover:text-accent",
-                isActive(l.href) ? "text-accent" : "text-ink"
-              )}
-            >
-              {l.label}
-            </Link>
-          ))}
-          {cartButton}
-          <span className="flex items-center gap-1">
-            <ThemeSwitcher />
-            <LanguageSwitcher />
-          </span>
-        </div>
+        {end}
+      </div>
 
-        {/* Mobile */}
-        <div className="flex items-center gap-3 text-sm font-light md:hidden">
-          {cartButton}
-          <button
-            className="-me-2 p-2 text-ink"
-            aria-label={t("menu")}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((v) => !v)}
-          >
-            {mobileOpen ? <XMarkIcon className="h-6 w-6" /> : <Bars3Icon className="h-6 w-6" />}
-          </button>
-        </div>
-      </nav>
-
-      {mobileOpen && (
-        <div className="border-t border-stone bg-cream md:hidden">
-          <ul className="flex flex-col px-5 py-2">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className={cn(
-                    "block py-3 font-serif text-2xl font-light",
-                    isActive(l.href) ? "text-accent" : "text-ink"
-                  )}
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-            <li className="flex items-center gap-3 py-3">
-              <ThemeSwitcher />
-              <LanguageSwitcher />
-            </li>
-          </ul>
+      {open && (
+        <div
+          id="mobile-menu"
+          className="flex flex-col pb-g-m pt-2 min-[820px]:hidden"
+        >
+          {menu}
         </div>
       )}
     </header>

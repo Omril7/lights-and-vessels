@@ -22,21 +22,18 @@ async function BannerSlot() {
 async function FooterSlot() {
   const locale = await getLocale();
   const content = await getSiteContent({ locale });
-  return (
-    <Footer
-      footerText={content.footer_text}
-      socialLinks={parseSocialLinks(content.social_links)}
-    />
-  );
+  return <Footer socialLinks={parseSocialLinks(content.social_links)} />;
 }
 
 async function WhatsAppSlot() {
   const locale = await getLocale();
+  const t = await getTranslations("contact");
   const content = await getSiteContent({ locale });
   return (
     <WhatsAppButton
       number={content.whatsapp_number}
       message={content.whatsapp_message}
+      label={t("whatsapp")}
     />
   );
 }
@@ -57,10 +54,13 @@ export default async function StorefrontLayout({
       <Suspense fallback={null}>
         <BannerSlot />
       </Suspense>
-      <Navbar />
-      <main id="main-content" tabIndex={-1} className="flex-1">
-        {children}
-      </main>
+      {/* relative: on Home the header is absolute over the hero, below any banner */}
+      <div className="relative flex flex-1 flex-col">
+        <Navbar />
+        <main id="main-content" tabIndex={-1} className="flex-1">
+          {children}
+        </main>
+      </div>
       <Suspense fallback={null}>
         <FooterSlot />
       </Suspense>

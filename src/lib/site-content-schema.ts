@@ -1,8 +1,6 @@
 import type { ComponentType } from "react";
 import {
   SparklesIcon,
-  ShoppingBagIcon,
-  PhotoIcon,
   UserIcon,
   GlobeAltIcon,
   Cog6ToothIcon,
@@ -43,6 +41,8 @@ export type ContentField = {
   /** Recommended image size, shown in the upload box. */
   dimensions?: string;
   kind: FieldKind;
+  /** Must have a Hebrew value: the editor won't save without it, nor will the API. */
+  required?: boolean;
   /** Force LTR on single-language text (email, phone). */
   ltr?: boolean;
   /** Numbers only: numeric keypad on phones. */
@@ -60,7 +60,7 @@ export type ContentSection = {
   fields: ContentField[];
 };
 
-export type ContentGroupId = "entry" | "store" | "gallery" | "about" | "site" | "shipping" | "settings";
+export type ContentGroupId = "entry" | "about" | "site" | "shipping" | "settings";
 
 export type ContentGroup = {
   id: ContentGroupId;
@@ -80,106 +80,50 @@ export const isBilingual = (f: ContentField) => BILINGUAL_KINDS.includes(f.kind)
 export const CONTENT_GROUPS: ContentGroup[] = [
   {
     id: "entry",
-    label: "דף הכניסה",
-    description: "המסך הראשון באתר: תמונה במסך מלא, שורת פתיחה ושלוש כניסות.",
+    label: "דף הבית",
+    description: "הדף הראשון באתר: תמונה רחבה בראש העמוד, שורת פתיחה, ומתחתיהן החנות.",
     icon: SparklesIcon,
     sitePath: "/",
+    related: { href: "/admin/products", label: "לניהול המוצרים" },
     sections: [
       {
         id: "entry-main",
         heading: "תמונה ושורת פתיחה",
         fields: [
           {
+            key: "hero_image",
+            label: "תמונה ראשית",
+            kind: "image",
+            where: "רוחב מלא בראש דף הבית. התפריט והלוגו (בלבן) יושבים עליה.",
+            dimensions: "תמונה לרוחב, 2400 פיקסלים לפחות בצד הארוך.",
+          },
+          {
+            key: "hero_ratio",
+            label: "יחס התמונה",
+            kind: "text",
+            ltr: true,
+            where: "הגובה של התמונה הראשית ביחס לרוחב.",
+            help: "אחד מ־16:9 (ברירת מחדל), 3:2 (גבוהה יותר) או 21:9 (רחבה ונמוכה). מתאימים לתמונה.",
+            ifEmpty: "16:9.",
+            placeholder: "16:9",
+          },
+          {
+            key: "hero_image_alt",
+            label: "תיאור התמונה (לקוראי מסך)",
+            label_en: "Photo description",
+            kind: "bilingual_text",
+            required: true,
+            where: "לא מוצג באתר; מוקרא לגולשים עיוורים. חובה לפי חוק הנגישות.",
+            help: "משפט קצר שמתאר מה רואים, למשל: כיסא עץ באור חם על רקע קיר.",
+          },
+          {
             key: "hero_title",
             label: "שורת פתיחה",
             label_en: "Opening line",
             kind: "bilingual_text",
-            where: "מתחת ללוגו, בפינה התחתונה של מסך הכניסה.",
-            help: "משפט אחד קצר. עד כ־60 תווים נראה הכי טוב.",
+            where: "מתחת לתמונה, בצד ימין, באות גדולה.",
+            ifEmpty: "יוצג: יוצרים שלום בחלל הפנימי שלכם.",
             placeholder: "יוצרים שלום בחלל הפנימי שלכם.",
-          },
-          {
-            key: "hero_image",
-            label: "תמונת רקע",
-            kind: "image",
-            where: "רקע מסך הכניסה, במסך מלא.",
-            dimensions: "תמונה לרוחב, 2400×1350 לפחות. תמונה כהה עובדת הכי טוב (הטקסט בהיר).",
-          },
-        ],
-      },
-      {
-        id: "entry-doors",
-        heading: "תמונות לכל כניסה",
-        description: "כשמרחפים עם העכבר על 'החנות', 'הגלריה' או 'אודות', הרקע מתחלף לתמונה שלה.",
-        fields: [
-          {
-            key: "entry_image_store",
-            label: "ריחוף על 'החנות'",
-            kind: "image",
-            ifEmpty: "תוצג תמונת הרקע הראשית.",
-            dimensions: "לרוחב, 2400×1350",
-          },
-          {
-            key: "entry_image_gallery",
-            label: "ריחוף על 'הגלריה'",
-            kind: "image",
-            ifEmpty: "תוצג תמונת הרקע הראשית.",
-            dimensions: "לרוחב, 2400×1350",
-          },
-          {
-            key: "entry_image_about",
-            label: "ריחוף על 'אודות'",
-            kind: "image",
-            ifEmpty: "תוצג תמונת הרקע הראשית.",
-            dimensions: "לרוחב, 2400×1350",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "store",
-    label: "החנות",
-    description: "הבאנר בראש דף החנות. המוצרים עצמם מנוהלים במסך המוצרים.",
-    icon: ShoppingBagIcon,
-    sitePath: "/shop",
-    related: { href: "/admin/products", label: "לניהול המוצרים" },
-    sections: [
-      {
-        id: "store-banner",
-        heading: "באנר",
-        fields: [
-          {
-            key: "store_hero_image",
-            label: "תמונת באנר",
-            kind: "image",
-            where: "רצועה רחבה בראש דף החנות, מאחורי הכותרת 'החנות'.",
-            ifEmpty: "תוצג תמונת 'החנות' מדף הכניסה.",
-            dimensions: "רחבה ונמוכה, בערך 2400×900",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "gallery",
-    label: "הגלריה",
-    description: "הבאנר בראש דף הגלריה. הפרויקטים והפריטים שנמכרו מנוהלים במסך הגלריה.",
-    icon: PhotoIcon,
-    sitePath: "/gallery",
-    related: { href: "/admin/gallery", label: "לניהול הפרויקטים" },
-    sections: [
-      {
-        id: "gallery-banner",
-        heading: "באנר",
-        fields: [
-          {
-            key: "gallery_hero_image",
-            label: "תמונת באנר",
-            kind: "image",
-            where: "רצועה רחבה בראש דף הגלריה.",
-            ifEmpty: "תוצג תמונת 'הגלריה' מדף הכניסה.",
-            dimensions: "רחבה ונמוכה, בערך 2400×900",
           },
         ],
       },
@@ -188,95 +132,28 @@ export const CONTENT_GROUPS: ContentGroup[] = [
   {
     id: "about",
     label: "אודות",
-    description: "הסיפור שלך: משפט פתיחה, רשימות, הטקסט המלא, תמונות והמלצות.",
+    description: "תמונה אחת, טקסט אחד וכפתור 'צרו קשר' (לאימייל מ'כלל האתר').",
     icon: UserIcon,
     sitePath: "/about",
     sections: [
       {
-        id: "about-intro",
-        heading: "פתיחה",
+        id: "about-main",
+        heading: "תמונה וטקסט",
         fields: [
-          {
-            key: "story_teaser",
-            label: "משפט פתיחה",
-            label_en: "Opening statement",
-            kind: "bilingual_textarea",
-            where: "באותיות גדולות בראש דף 'אודות'.",
-            help: "שניים־שלושה משפטים. זה הדבר הראשון שקוראים.",
-          },
           {
             key: "about_portrait",
-            label: "תמונה שלך",
+            label: "תמונה שלך בסדנה",
             kind: "image",
-            where: "ליד משפט הפתיחה.",
-            ifEmpty: "המשפט יתפרס על כל הרוחב, בלי תמונה.",
-            dimensions: "לאורך, 1200×1500 (יחס 4:5)",
+            where: "במרכז הדף, ריבועית.",
+            dimensions: "ריבוע (1:1), 2400×2400",
           },
-        ],
-      },
-      {
-        id: "about-lists",
-        heading: "חומרים ותהליך",
-        description: "שתי רשימות קצרות זו לצד זו. כל שורה היא פריט אחד.",
-        fields: [
-          {
-            key: "about_materials",
-            label: "חומרים",
-            label_en: "Materials",
-            kind: "bilingual_textarea",
-            help: "שורה לכל חומר, למשל: ברזל חלוד ↵ אריחי טרצו עתיקים",
-            ifEmpty: "הרשימה לא תוצג.",
-          },
-          {
-            key: "about_process",
-            label: "שלבי העבודה",
-            label_en: "Process steps",
-            kind: "bilingual_textarea",
-            help: "שורה לכל שלב. השלבים ימוספרו אוטומטית.",
-            ifEmpty: "הרשימה לא תוצג.",
-          },
-        ],
-      },
-      {
-        id: "about-story",
-        heading: "הסיפור המלא",
-        fields: [
           {
             key: "about_text",
             label: "טקסט",
             label_en: "Text",
             kind: "richtext",
-            where: "מתחת לרשימות, בעמודה צרה לקריאה.",
-            help: "אפשר כותרות, הדגשות וקישורים — הכפתור 'עזרה' בעורך מסביר איך.",
-          },
-        ],
-      },
-      {
-        id: "about-photos",
-        heading: "תמונות מהסטודיו",
-        fields: [
-          {
-            key: "process_gallery",
-            label: "תמונות",
-            kind: "image-list",
-            where: "גלריה קטנה מתחת לסיפור.",
-            ifEmpty: "הגלריה לא תוצג.",
-            dimensions: "ריבוע, 1000×1000",
-          },
-        ],
-      },
-      {
-        id: "about-testimonials",
-        heading: "המלצות",
-        fields: [
-          {
-            key: "testimonials",
-            label: "המלצות לקוחות",
-            kind: "testimonials",
-            where: "קרוסלה לפני 'צרו קשר'.",
-            ifEmpty: "הסקציה לא תוצג.",
-            help: "ציטוט חובה. שם, פירוט ותמונה — לבחירתך.",
-            dimensions: "ריבוע, 400×400",
+            where: "מתחת לתמונה, ברוחב התמונה, מיושר לשני הצדדים.",
+            help: "פסקה אחת או שתיים. בערך 7 שורות ברוחב התמונה.",
           },
         ],
       },
@@ -342,18 +219,11 @@ export const CONTENT_GROUPS: ContentGroup[] = [
         heading: "פוטר",
         fields: [
           {
-            key: "footer_text",
-            label: "משפט בפוטר",
-            label_en: "Footer line",
-            kind: "bilingual_text",
-            where: "מתחת ללוגו בתחתית כל עמוד.",
-          },
-          {
             key: "social_links",
             label: "רשתות חברתיות",
             kind: "social-links",
-            where: "אייקונים בתחתית כל עמוד.",
-            ifEmpty: "לא יוצגו אייקונים.",
+            where: "הקישור לאינסטגרם (@orot.kelim) בתחתית כל עמוד, בגלריה ובאודות.",
+            ifEmpty: "הקישור יוביל ל־instagram.com/orot.kelim.",
           },
         ],
       },
@@ -466,6 +336,11 @@ export const CONTENT_GROUPS: ContentGroup[] = [
 ];
 
 export const groupFields = (g: ContentGroup) => g.sections.flatMap((s) => s.fields);
+
+/** Keys that must have a Hebrew value (see ContentField.required). */
+export const REQUIRED_KEYS: string[] = CONTENT_GROUPS.flatMap(groupFields)
+  .filter((f) => f.required)
+  .map((f) => f.key);
 
 export function getContentGroup(id: string): ContentGroup | undefined {
   return CONTENT_GROUPS.find((g) => g.id === id);

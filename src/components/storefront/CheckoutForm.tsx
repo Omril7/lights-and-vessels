@@ -51,7 +51,7 @@ export function CheckoutForm({ shipping }: { shipping: ShippingConfig }) {
     return (
       <div className="border border-charcoal/15 bg-linen p-10 text-center">
         <p className="text-charcoal/70">{t("cartEmpty")}</p>
-        <Button href="/shop" className="mt-4">
+        <Button href="/#shop" className="mt-4">
           {t("browse")}
         </Button>
       </div>

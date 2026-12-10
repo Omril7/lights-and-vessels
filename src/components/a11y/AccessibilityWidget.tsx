@@ -322,17 +322,11 @@ export function AccessibilityWidget() {
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={t("trigger")}
-        className="fixed bottom-4 left-4 z-[85] flex h-11 w-11 items-center justify-center bg-ink text-cream transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+        className={`fixed bottom-4 left-4 z-[85] flex h-11 w-11 items-center justify-center border border-ink transition-colors hover:bg-ink hover:text-paper ${active ? "bg-ink text-paper" : "bg-paper text-ink"}`}
       >
-        <AccessIcon className="h-6 w-6" />
-        {active && (
-          <span
-            aria-hidden
-            className="absolute -right-1.5 -top-1.5 flex h-[1.1rem] min-w-[1.1rem] items-center justify-center bg-accent px-1 text-[0.62rem] font-semibold text-cream"
-          >
-            {activeCount}
-          </span>
-        )}
+        <AccessIcon className="h-5 w-5" />
+        {/* No badge (design rule): the filled button says settings are on; the count is read out */}
+        {active && <span className="sr-only"> ({activeCount})</span>}
       </button>
 
       {/* Reading guide overlay — outside the drawer so it shows everywhere */}
@@ -342,7 +336,7 @@ export function AccessibilityWidget() {
         {open && (
           <>
             <motion.div
-              className="fixed inset-0 z-[88] bg-ink/40 backdrop-blur-[2px]"
+              className="fixed inset-0 z-[88] bg-ink/40"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -361,25 +355,19 @@ export function AccessibilityWidget() {
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className={
                 isMobile
-                  ? "fixed inset-x-0 bottom-0 z-[90] flex max-h-[88vh] w-full flex-col bg-cream shadow-lift"
-                  : "fixed inset-y-0 left-0 z-[90] flex h-full w-[min(24rem,100vw)] flex-col bg-cream shadow-lift"
+                  ? "fixed inset-x-0 bottom-0 z-[90] flex max-h-[88vh] w-full flex-col border-t border-ink bg-paper"
+                  : "fixed inset-y-0 left-0 z-[90] flex h-full w-[min(24rem,100vw)] flex-col bg-paper"
               }
             >
-              {isMobile && (
-                <div
-                  aria-hidden
-                  className="mx-auto mt-2 h-1.5 w-12 shrink-0 rounded-full bg-charcoal/20"
-                />
-              )}
-              <header className="flex items-center justify-between border-b border-charcoal/15 px-5 py-4">
-                <h2 className="flex items-center gap-2 font-serif text-xl text-ink">
-                  <AccessIcon className="h-5 w-5 text-copper" />
+              <header className="flex items-center justify-between border-b border-ink px-5 py-4">
+                <h2 className="flex items-center gap-2 font-serif text-name text-ink">
+                  <AccessIcon className="h-5 w-5" />
                   {t("heading")}
                 </h2>
                 <button
                   onClick={() => setOpen(false)}
                   aria-label={t("close")}
-                  className="p-1.5 text-charcoal transition hover:bg-sand"
+                  className="flex h-11 w-11 items-center justify-center text-ink transition-colors hover:text-accent"
                 >
                   <XMarkIcon className="h-5 w-5" />
                 </button>
@@ -388,10 +376,10 @@ export function AccessibilityWidget() {
               <div className="flex-1 overflow-y-auto px-5 py-5">
                 {/* Font size stepper */}
                 <section className="mb-5">
-                  <p className="mb-2 text-sm font-medium text-charcoal">
+                  <p className="mb-2 text-ui text-ink">
                     {t("fontSize")}
                   </p>
-                  <div className="flex items-center justify-between border border-charcoal/20 p-1.5">
+                  <div className="flex items-center justify-between border border-hairline p-1.5">
                     <button
                       onClick={() =>
                         update({
@@ -401,7 +389,7 @@ export function AccessibilityWidget() {
                       }
                       disabled={settings.fontStep <= 0}
                       aria-label={t("decreaseFontSize")}
-                      className=" p-2 text-charcoal transition hover:bg-sand disabled:opacity-30"
+                      className="flex h-11 w-11 items-center justify-center text-ink transition-colors hover:text-accent disabled:opacity-30"
                     >
                       <MinusIcon className="h-5 w-5" />
                     </button>
@@ -409,10 +397,8 @@ export function AccessibilityWidget() {
                       {[0, 1, 2, 3].map((step) => (
                         <span
                           key={step}
-                          className={`h-1.5 rounded-full transition-all ${
-                            step <= settings.fontStep
-                              ? "w-5 bg-copper"
-                              : "w-3 bg-charcoal/20"
+                          className={`h-px w-5 transition-colors ${
+                            step <= settings.fontStep ? "bg-ink" : "bg-hairline"
                           }`}
                         />
                       ))}
@@ -426,7 +412,7 @@ export function AccessibilityWidget() {
                       }
                       disabled={settings.fontStep >= MAX_FONT}
                       aria-label={t("increaseFontSize")}
-                      className=" p-2 text-charcoal transition hover:bg-sand disabled:opacity-30"
+                      className="flex h-11 w-11 items-center justify-center text-ink transition-colors hover:text-accent disabled:opacity-30"
                     >
                       <PlusIcon className="h-5 w-5" />
                     </button>
@@ -434,7 +420,7 @@ export function AccessibilityWidget() {
                 </section>
 
                 <section>
-                  <p className="mb-2 text-sm font-medium text-charcoal">
+                  <p className="mb-2 text-ui text-ink">
                     {t("displayAdjustments")}
                   </p>
                   <div
@@ -460,24 +446,24 @@ export function AccessibilityWidget() {
                           onClick={() =>
                             update(toggleKey(settings, key))
                           }
-                          className={`group relative flex items-center gap-2 border px-2.5 py-3.5 text-start transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-1 focus-visible:ring-offset-cream ${
+                          className={`group relative flex items-center gap-2 border px-2.5 py-3.5 text-start transition-all ${
                             checked
-                              ? "border-copper bg-copper/10 text-ink"
-                              : "border-charcoal/15 bg-cream text-charcoal hover:border-charcoal/35 hover:bg-sand/40"
+                              ? "border-ink bg-paper text-ink"
+                              : "border-hairline bg-paper text-ink-soft hover:border-ink hover:text-ink"
                           }`}
                         >
                           <Icon
                             className={`h-5 w-5 shrink-0 transition-colors ${
-                              checked ? "text-copper" : "text-charcoal/70"
+                              checked ? "text-ink" : "text-ink-muted"
                             }`}
                           />
-                          <span className="flex-1 truncate text-[0.78rem] font-medium leading-tight">
+                          <span className="flex-1 truncate text-meta leading-tight">
                             {t(key)}
                           </span>
                           {checked && (
                             <span
                               aria-hidden
-                              className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-copper text-cream"
+                              className="flex h-4 w-4 shrink-0 items-center justify-center bg-ink text-paper"
                             >
                               <svg
                                 viewBox="0 0 12 12"
@@ -496,26 +482,26 @@ export function AccessibilityWidget() {
                       );
                     })}
                   </div>
-                  <p className="mt-2 text-[0.8rem] text-charcoal/50">
+                  <p className="mt-2 text-meta text-ink-soft">
                     {t("keyboardTip")}
                   </p>
                 </section>
               </div>
 
-              <footer className="border-t border-charcoal/15 px-5 py-4">
+              <footer className="border-t border-hairline px-5 py-4">
                 <button
                   onClick={reset}
                   disabled={!active}
-                  className="flex w-full items-center justify-center gap-2 border border-charcoal/25 py-2.5 text-sm text-charcoal transition hover:bg-sand disabled:opacity-40"
+                  className="flex min-h-12 w-full items-center justify-center gap-2 border border-ink text-ui text-ink transition-colors hover:bg-ink hover:text-paper disabled:opacity-40"
                 >
                   <ArrowPathIcon className="h-4 w-4" />
                   {t("reset")}
                 </button>
-                <div className="mt-3 flex items-center justify-between text-xs text-charcoal/55">
+                <div className="mt-3 flex items-center justify-between text-meta text-ink-soft">
                   <Link
                     href="/legal/accessibility"
                     onClick={() => setOpen(false)}
-                    className="underline-offset-2 transition hover:text-copper hover:underline"
+                    className="underline-offset-2 transition hover:text-accent hover:underline"
                   >
                     {t("statement")}
                   </Link>

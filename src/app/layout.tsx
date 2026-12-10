@@ -4,18 +4,19 @@ import { Toaster } from "react-hot-toast";
 import { MotionPrefsProvider } from "@/lib/motion-prefs";
 import "./globals.css";
 
-const a11yBootScript = `(function(){try{var s=JSON.parse(localStorage.getItem('a11y-settings')||'{}');var c=document.documentElement.classList;if(s.fontStep)c.add('a11y-font-'+s.fontStep);if(s.contrast)c.add('a11y-contrast');if(s.dark)c.add('a11y-dark');if(s.grayscale)c.add('a11y-grayscale');if(s.links)c.add('a11y-links');if(s.readable)c.add('a11y-readable');if(s.cursor)c.add('a11y-cursor');if(s.noMotion)c.add('a11y-no-motion');if(s.lineSpacing)c.add('a11y-line-spacing');if(s.letterSpacing)c.add('a11y-letter-spacing');if(s.hideImages)c.add('a11y-hide-images');if(s.underlineHeadings)c.add('a11y-underline-headings');if(s.pauseMedia)c.add('a11y-pause-media');if(s.bold)c.add('a11y-bold');if(s.focus)c.add('a11y-focus');if(s.sepia)c.add('a11y-sepia');}catch(e){}try{var th=localStorage.getItem('lv-theme');if(!th&&localStorage.getItem('lv-evening')==='1')th='evening';if(th==='evening'||th==='cobalt')document.documentElement.setAttribute('data-theme',th);}catch(e){}})();`;
+const a11yBootScript = `(function(){try{var s=JSON.parse(localStorage.getItem('a11y-settings')||'{}');var c=document.documentElement.classList;if(s.fontStep)c.add('a11y-font-'+s.fontStep);if(s.contrast)c.add('a11y-contrast');if(s.dark)c.add('a11y-dark');if(s.grayscale)c.add('a11y-grayscale');if(s.links)c.add('a11y-links');if(s.readable)c.add('a11y-readable');if(s.cursor)c.add('a11y-cursor');if(s.noMotion)c.add('a11y-no-motion');if(s.lineSpacing)c.add('a11y-line-spacing');if(s.letterSpacing)c.add('a11y-letter-spacing');if(s.hideImages)c.add('a11y-hide-images');if(s.underlineHeadings)c.add('a11y-underline-headings');if(s.pauseMedia)c.add('a11y-pause-media');if(s.bold)c.add('a11y-bold');if(s.focus)c.add('a11y-focus');if(s.sepia)c.add('a11y-sepia');}catch(e){}})();`;
 
 const frank = Frank_Ruhl_Libre({
   subsets: ["hebrew", "latin"],
-  weight: ["300", "400", "500", "700"],
+  // 300/400 are the design system; 500 is for the admin only
+  weight: ["300", "400", "500"],
   variable: "--font-frank",
   display: "swap",
 });
 
 const heebo = Heebo({
   subsets: ["hebrew", "latin"],
-  weight: ["300", "400", "500", "700"],
+  weight: ["300", "400", "500"],
   variable: "--font-heebo",
   display: "swap",
 });
@@ -97,13 +98,6 @@ export default function RootLayout({
     >
       <body className="font-sans antialiased bg-cream text-ink">
         <script dangerouslySetInnerHTML={{ __html: a11yBootScript }} />
-        {/* Shared SVG filter: rough "ink" edge for stamp-style buttons (.ink) */}
-        <svg aria-hidden width="0" height="0" className="absolute">
-          <filter id="ink-edge">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n" />
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" />
-          </filter>
-        </svg>
         <MotionPrefsProvider>
           {children}
         </MotionPrefsProvider>

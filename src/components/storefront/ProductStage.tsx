@@ -4,83 +4,68 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { ProductImage } from "@prisma/client";
-import { MagnifyingGlassPlusIcon } from "@heroicons/react/24/outline";
-import { localize, cn } from "@/lib/utils";
+import { localize } from "@/lib/utils";
 import { ImageLightbox } from "@/components/storefront/ImageLightbox";
 
 /**
- * Product photo: one square image with small thumbnails underneath (hover or
- * click to switch). Clicking the photo opens it full-screen with zoom.
+ * Product photos: one large 4:5 photo, then the rest two to a row (also 4:5,
+ * 16px gap). The count varies per product. Clicking a photo opens it
+ * full-screen with zoom.
  */
 export function ProductStage({ images, name }: { images: ProductImage[]; name: string }) {
   const t = useTranslations("product");
   const locale = useLocale();
-  const [active, setActive] = useState(0);
-  const current = images[active];
-  const [lightbox, setLightbox] = useState(false);
-  const openerRef = useRef<HTMLButtonElement>(null);
+  const [index, setIndex] = useState<number | null>(null);
+  const openerRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const altFor = (img: ProductImage) => localize(img, "alt", locale) || name;
 
+  if (images.length === 0) return <div className="aspect-[4/5] w-full bg-hairline" />;
+
+  const [first, ...rest] = images;
+
+  const photo = (img: ProductImage, i: number, sizes: string) => (
+    <button
+      key={img.id}
+      ref={(el) => {
+        openerRefs.current[i] = el;
+      }}
+      type="button"
+      onClick={() => setIndex(i)}
+      aria-label={`${t("openLightbox")} — ${altFor(img)}`}
+      className="relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-hairline"
+    >
+      <Image
+        src={img.url}
+        alt={altFor(img)}
+        fill
+        priority={i === 0}
+        sizes={sizes}
+        className="object-cover"
+      />
+    </button>
+  );
+
   return (
-    <div className="flex flex-col gap-3">
-      <button
-        ref={openerRef}
-        type="button"
-        onClick={() => current && setLightbox(true)}
-        aria-label={t("openLightbox")}
-        className="group relative aspect-square w-full cursor-zoom-in overflow-hidden bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
-      >
-        {current && (
-          <Image
-            key={current.id}
-            src={current.url}
-            alt={altFor(current)}
-            fill
-            priority
-            sizes="(max-width: 560px) 88vw, 480px"
-            className="object-cover"
-          />
-        )}
-        <span
-          aria-hidden
-          className="absolute bottom-3 end-3 flex h-9 w-9 items-center justify-center bg-ink/70 text-cream opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
-        >
-          <MagnifyingGlassPlusIcon className="h-5 w-5" />
-        </span>
-      </button>
-      {images.length > 1 && (
-        <div role="group" aria-label={t("morePhotos")} className="flex gap-2">
-          {images.map((img, i) => (
-            <button
-              key={img.id}
-              type="button"
-              onMouseEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
-              onClick={() => setActive(i)}
-              aria-label={t("photoN", { n: i + 1 })}
-              aria-pressed={i === active}
-              className={cn(
-                "relative h-14 w-14 overflow-hidden border transition-opacity",
-                i === active ? "border-ink opacity-100" : "border-transparent opacity-50 hover:opacity-80"
-              )}
-            >
-              <Image src={img.url} alt="" fill sizes="56px" className="object-cover" />
-            </button>
-          ))}
+    <section aria-label={t("photos")} className="flex flex-col gap-4">
+      {photo(first, 0, "(max-width: 819px) 100vw, 66vw")}
+      {rest.length > 0 && (
+        <div className="grid grid-cols-2 gap-4">
+          {rest.map((img, i) => photo(img, i + 1, "(max-width: 819px) 50vw, 33vw"))}
         </div>
       )}
 
-      {lightbox && (
+      {index != null && (
         <ImageLightbox
           images={images.map((img) => ({ url: img.url, alt: altFor(img) }))}
-          index={active}
-          onIndex={setActive}
+          index={index}
+          onIndex={setIndex}
           onClose={() => {
-            setLightbox(false);
-            openerRef.current?.focus();
+            const opener = openerRefs.current[index];
+            setIndex(null);
+            opener?.focus();
           }}
         />
       )}
-    </div>
+    </section>
   );
 }

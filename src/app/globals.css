@@ -30,89 +30,108 @@
 }
 
 /* ============================================================
-   Storefront colour themes — html[data-theme], set before paint by
-   the boot script in app/layout.tsx and switched by ThemeSwitcher.
-   Scoped to .storefront so the admin stays on the default palette;
-   the :not() guard lets the a11y colour modes win when they're on.
+   Storefront — Orot Vekelim design system
+   (orot-vekelim-handoff/docs/design-system.md, tokens/tokens.css).
+   Pure white paper, one ink, one red. Scoped to .storefront so the
+   admin keeps its own palette. The a11y colour modes (below) override
+   these through the :not() guard.
    ============================================================ */
-html[data-theme="evening"]:not(.a11y-dark):not(.a11y-contrast):not(.a11y-grayscale):not(.a11y-sepia) .storefront {
-  --paper: #1c1612;
-  --paper-2: #241c17;
-  --stone: #3a2e26;
-  --stone-2: #5a4a3e;
-  --ink: #e6ddbf;
-  --ink-2: #cfc5ae;
-  --accent: #e0704f;
-  --stamp: #e5553f;
-  --cobalt: #9db8ee;
-  --moss: #a7c48f;
-  --ember: #e0704f;
-  --beeswax: #e8c67f;
-  /* legacy names resolve where declared, so every theme restates them */
-  --cream: var(--paper);
-  --linen: var(--paper-2);
-  --sand: var(--stone);
-  --clay: var(--stone-2);
-  --charcoal: var(--ink-2);
-  --copper: var(--accent);
-  --olive: var(--moss);
-  --terracotta: var(--ember);
-  --gold: var(--beeswax);
+/* Colours only when no a11y colour mode is on (those set them on <html>). */
+html:not(.a11y-dark):not(.a11y-contrast):not(.a11y-grayscale):not(.a11y-sepia) .storefront {
+  --paper: #ffffff;      /* every page — pure white, no texture */
+  --paper-2: #ffffff;
+  --ink: #1c1612;        /* text, add-to-cart bar, strong lines */
+  --ink-2: #4a423c;      /* = --ink-soft */
+  --stone: #e6e2dc;      /* = --hairline */
+  --stone-2: #8c837a;    /* = --ink-muted */
+  --accent: #c2271d;     /* link hover + active filter only */
+  --stamp: #c2271d;
 }
-html[data-theme="cobalt"]:not(.a11y-dark):not(.a11y-contrast):not(.a11y-grayscale):not(.a11y-sepia) .storefront {
-  --paper: #1e4a8e;
-  --paper-2: #22529c;
-  --stone: #2e5fa8;
-  --stone-2: #6f8fc4;
-  --ink: #f2ebda;
-  --ink-2: #dce3f0;
-  --accent: #e8c67f;
-  --stamp: #f2ebda;
-  --cobalt: #f2ebda;
-  --moss: #bfd8a6;
-  --ember: #f0a27a;
-  --beeswax: #e8c67f;
-  /* legacy names resolve where declared, so every theme restates them */
+.storefront {
+  /* Colour tokens (resolve to the a11y palette when one is on) */
+  --ink-soft: var(--ink-2);
+  --ink-muted: var(--stone-2);
+  --hairline: var(--stone);
+  --on-photo: #ffffff;
+  /* legacy names, still used by cart / checkout / legal */
   --cream: var(--paper);
   --linen: var(--paper-2);
   --sand: var(--stone);
   --clay: var(--stone-2);
   --charcoal: var(--ink-2);
   --copper: var(--accent);
-  --olive: var(--moss);
-  --terracotta: var(--ember);
-  --gold: var(--beeswax);
+  --gold: var(--ink); /* focus rings in shared form controls / buttons */
+
+  /* Type scale */
+  --text-title: 36px;   --lh-title: 1.15;
+  --text-tagline: 28px; --lh-tagline: 1.3;
+  --text-name: 19px;    --lh-name: 1.3;
+  --text-price: 16px;
+  --text-body: 15px;    --lh-body: 1.6;
+  --text-ui: 14px;      --track-ui: 0.04em;
+  --text-meta: 13px;    --lh-meta: 1.5;
+  --track-latin: 0.08em;
+  --measure: 75ch;
+
+  /* Spacing — three main gaps */
+  --gap-s: 8px;
+  --gap-m: 24px;
+  --gap-l: 96px;
+
+  /* Layout */
+  --page-margin-home: 96px;
+  --page-margin: 40px;   /* Product, Gallery, About (open decision for Alon) */
+  --header-height: 88px;
+  --logo-h-hero: 64px;
+  --logo-h: 48px;
+  --pdp-info-width: 400px;
+  --about-photo-width: 67.5%;
+  --btn-height: 52px;
+  --touch-min: 44px;
+}
+/* Home is drawn with wider margins; the footer and grid follow it there. */
+.storefront:has(#home-hero) {
+  --page-margin: var(--page-margin-home);
+}
+@media (max-width: 899px) {
+  .storefront { --page-margin-home: 40px; }
+}
+@media (max-width: 559px) {
+  .storefront { --page-margin-home: 20px; --page-margin: 20px; }
 }
 .storefront {
   background-color: var(--paper);
   color: var(--ink);
+  font-weight: 300;
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
 }
-html[data-theme="evening"]:not(.a11y-dark):not(.a11y-contrast):not(.a11y-grayscale):not(.a11y-sepia):has(.storefront),
-html[data-theme="evening"]:not(.a11y-dark):not(.a11y-contrast):not(.a11y-grayscale):not(.a11y-sepia):has(.storefront) body {
-  background-color: #1c1612;
-  color-scheme: dark;
+html:not(.a11y-dark):not(.a11y-contrast):not(.a11y-grayscale):not(.a11y-sepia):has(.storefront),
+html:not(.a11y-dark):not(.a11y-contrast):not(.a11y-grayscale):not(.a11y-sepia):has(.storefront) body {
+  background-color: #ffffff;
 }
-html[data-theme="cobalt"]:not(.a11y-dark):not(.a11y-contrast):not(.a11y-grayscale):not(.a11y-sepia):has(.storefront),
-html[data-theme="cobalt"]:not(.a11y-dark):not(.a11y-contrast):not(.a11y-grayscale):not(.a11y-sepia):has(.storefront) body {
-  background-color: #1e4a8e;
-  color-scheme: dark;
+/* Two weights only on the storefront (300 / 400), even through shared
+   components (form inputs, buttons) that ask for medium or bold. */
+.storefront :is(.font-medium, .font-semibold, .font-bold) {
+  font-weight: 400;
 }
-/* The logo is black-on-white artwork: multiply drops the white on paper,
-   and on dark themes it's inverted and screened instead. */
+/* Focus: an ink ring (red is kept for hover + the active filter);
+   white over the Home hero photo. */
+.storefront :focus-visible {
+  outline-color: var(--ink);
+  border-radius: 0;
+}
+.storefront .on-photo-focus:focus-visible {
+  outline-color: var(--on-photo);
+}
+/* Admin logo: black-on-white artwork; multiply drops the white. */
 .brand-logo {
   mix-blend-mode: multiply;
 }
-html[data-theme="evening"] .storefront .brand-logo,
-html[data-theme="cobalt"] .storefront .brand-logo,
 html.a11y-dark .brand-logo,
 html.a11y-contrast .brand-logo {
   filter: invert(1);
   mix-blend-mode: screen;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .storefront {
-    transition: background-color 0.6s ease, color 0.6s ease;
-  }
 }
 
 /* Form controls stay in the text face */
@@ -120,16 +139,12 @@ html.a11y-contrast .brand-logo {
   font-family: var(--font-heebo), system-ui, sans-serif;
 }
 
-/* Ink-stamp edge: slightly rough outline for stamp-style buttons */
-.ink {
-  filter: url(#ink-edge);
-}
-/* The logo, painted in the current text colour (stamp red on the buy button) */
+/* The logo, painted in the current text colour (the mark inside the buy bar) */
 .stamp-logo {
   display: block;
   background-color: currentColor;
-  -webkit-mask: url("/logo-2169x1282-black.png") center / contain no-repeat;
-  mask: url("/logo-2169x1282-black.png") center / contain no-repeat;
+  -webkit-mask: url("/logo-ink.png") center / contain no-repeat;
+  mask: url("/logo-ink.png") center / contain no-repeat;
 }
 
 * {
@@ -168,17 +183,6 @@ body {
 
 body {
   font-feature-settings: "kern", "liga";
-}
-
-/* Film-grain texture — irregular noise, like the product photography */
-.paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.106 0 0 0 0 0.09 0 0 0 0 0.07 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
-}
-
-/* Section tint — flat second paper (was a watercolour wash) */
-.wash {
-  background: var(--paper-2);
 }
 
 ::selection {
@@ -258,14 +262,15 @@ body {
 
 /* Legal documents */
 .legal-prose {
-  color: var(--ink-2);
+  color: var(--ink);
   font-weight: 300;
-  line-height: 1.85;
+  font-size: var(--text-body, 15px);
+  line-height: var(--lh-body, 1.6);
 }
 .legal-prose h2 {
   margin-bottom: 0.9rem;
   font-family: var(--font-frank), serif;
-  font-size: 1.45rem;
+  font-size: var(--text-name, 19px);
   font-weight: 400;
   line-height: 1.3;
   color: var(--ink);
@@ -290,7 +295,7 @@ body {
 .legal-prose li::marker { color: var(--stone-2); }
 .legal-prose strong { font-weight: 500; color: var(--ink); }
 .legal-prose a {
-  color: var(--accent);
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -636,4 +641,16 @@ html.a11y-sepia img {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* About: justified like a printed sheet, last line centred */
+.about-text {
+  text-align: justify;
+  text-align-last: center;
+}
+.about-text p + p {
+  margin-top: 1em;
+}
+.legal-prose a:hover {
+  color: var(--accent);
 }

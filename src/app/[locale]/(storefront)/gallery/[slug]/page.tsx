@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { cache } from "react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { prisma } from "@/lib/prisma";
+import { getGalleryProject as getProject } from "@/lib/catalog";
 import { Link } from "@/i18n/navigation";
 import { alternatesFor } from "@/lib/seo";
 import { localize, renderMarkdown } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
-
-const getProject = cache(async (slug: string) =>
-  prisma.galleryProject.findFirst({
-    where: { slug, published: true },
-    include: { images: { orderBy: { order: "asc" } } },
-  })
-);
 
 export async function generateMetadata({
   params,
@@ -43,40 +35,39 @@ export default async function GalleryProjectPage({ params }: { params: { slug: s
   const title = localize(project, "title", locale);
   const description = project.description_he ? localize(project, "description", locale) : "";
 
+  // Not designed yet: built like the product page — photos, plus a narrow
+  // text column that sticks while they scroll.
   return (
-    <article className="paper-grain px-5 pb-10 pt-12 sm:px-[5vw]">
-      <div className="mx-auto flex w-[min(720px,100%)] flex-col gap-10">
-        <header className="flex flex-col gap-3 text-center">
-          <h1 className="font-serif text-5xl font-medium leading-none text-ink">{title}</h1>
-          {project.year && <p className="text-sm font-light text-ink-2">{project.year}</p>}
+    <article className="flex flex-col gap-10 px-page pb-[120px] pt-8 min-[820px]:flex-row-reverse min-[820px]:items-start min-[820px]:gap-16">
+      <div className="flex min-w-0 flex-1 flex-col gap-4">
+        {project.images.map((img, i) => (
+          <div key={img.id} className="relative aspect-[4/5] w-full overflow-hidden bg-hairline">
+            <Image
+              src={img.url}
+              alt={localize(img, "alt", locale) || title}
+              fill
+              priority={i === 0}
+              sizes="(max-width: 819px) 100vw, 66vw"
+              className="object-cover"
+            />
+          </div>
+        ))}
+      </div>
+
+      <div className="flex min-w-0 flex-col gap-7 min-[820px]:sticky min-[820px]:top-8 min-[820px]:w-[var(--pdp-info-width)] min-[820px]:shrink-0 min-[820px]:pt-6">
+        <header className="flex flex-col gap-1.5">
+          <h1 className="font-serif text-title font-light">{title}</h1>
+          {project.year && <p className="text-meta text-ink-soft">{project.year}</p>}
         </header>
 
         {description && (
           <div
-            className="prose-art text-[1.02rem] font-light text-ink-2"
+            className="prose-art text-body"
             dangerouslySetInnerHTML={{ __html: renderMarkdown(description) }}
           />
         )}
 
-        <div className="flex flex-col gap-6">
-          {project.images.map((img, i) => (
-            <div key={img.id} className="relative aspect-[4/5] w-full overflow-hidden bg-sand">
-              <Image
-                src={img.url}
-                alt={localize(img, "alt", locale) || title}
-                fill
-                priority={i === 0}
-                sizes="(max-width: 760px) 100vw, 720px"
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </div>
-
-        <Link
-          href="/gallery"
-          className="ink self-center border-[1.5px] border-stamp px-6 py-3 text-sm font-bold text-stamp transition-opacity hover:opacity-70"
-        >
+        <Link href="/gallery" className="self-start text-ui underline underline-offset-[5px] transition-colors hover:text-accent">
           {t("back")}
         </Link>
       </div>

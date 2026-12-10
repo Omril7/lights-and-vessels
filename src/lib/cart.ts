@@ -7,7 +7,8 @@ import type { CartItem } from "@/types";
 type CartState = {
   items: CartItem[];
   isOpen: boolean;
-  addItem: (item: Omit<CartItem, "quantity">, quantity?: number) => void;
+  /** Opens the cart drawer unless `open` is false (the buy bar shows its own state). */
+  addItem: (item: Omit<CartItem, "quantity">, quantity?: number, open?: boolean) => void;
   removeItem: (productId: string) => void;
   setQuantity: (productId: string, quantity: number) => void;
   clear: () => void;
@@ -22,7 +23,7 @@ export const useCart = create<CartState>()(
       items: [],
       isOpen: false,
 
-      addItem: (item, quantity = 1) =>
+      addItem: (item, quantity = 1, open = true) =>
         set((state) => {
           const existing = state.items.find(
             (i) => i.productId === item.productId
@@ -36,7 +37,7 @@ export const useCart = create<CartState>()(
               items: state.items.map((i) =>
                 i.productId === item.productId ? { ...i, quantity: next } : i
               ),
-              isOpen: true,
+              isOpen: open || state.isOpen,
             };
           }
           return {
@@ -44,7 +45,7 @@ export const useCart = create<CartState>()(
               ...state.items,
               { ...item, quantity: Math.min(quantity, item.stockCount || 99) },
             ],
-            isOpen: true,
+            isOpen: open || state.isOpen,
           };
         }),
 

@@ -31,6 +31,9 @@ const nextConfig = {
     ];
   },
   images: {
+    // Uploaded photos get a fresh UUID filename, so an optimized copy never goes
+    // stale: keep it a month instead of Next's default 60 seconds.
+    minimumCacheTTL: 60 * 60 * 24 * 31,
     remotePatterns: [
       { protocol: "https", hostname: "picsum.photos" },
       { protocol: "https", hostname: "fastly.picsum.photos" },

@@ -29,7 +29,7 @@ export function CartDrawer() {
       {isOpen && (
         <div className="fixed inset-0 z-[70]">
           <motion.div
-            className="absolute inset-0 bg-ink/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-ink/40"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -37,7 +37,7 @@ export function CartDrawer() {
           />
           {/* RTL: drawer slides in from the left */}
           <motion.aside
-            className="absolute inset-y-0 left-0 flex w-full max-w-md flex-col bg-cream shadow-lift"
+            className="absolute inset-y-0 left-0 flex w-full max-w-md flex-col bg-paper"
             initial={{ x: "-100%" }}
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
@@ -45,7 +45,7 @@ export function CartDrawer() {
             role="dialog"
             aria-label={t("title")}
           >
-            <header className="flex items-center justify-between border-b border-charcoal/10 px-6 py-5">
+            <header className="flex items-center justify-between border-b border-ink px-6 py-5">
               <h2 className="font-serif text-xl text-ink">
                 {t("title")}
                 {count > 0 && (
@@ -57,7 +57,7 @@ export function CartDrawer() {
               <button
                 onClick={closeCart}
                 aria-label={t("close")}
-                className="rounded-full p-1.5 text-charcoal transition hover:bg-sand"
+                className="flex h-11 w-11 items-center justify-center text-ink transition hover:text-accent"
               >
                 <XMarkIcon className="h-6 w-6" />
               </button>
@@ -69,19 +69,19 @@ export function CartDrawer() {
                 <p className="max-w-xs text-sm text-charcoal/60">
                   {t("emptyMessage")}
                 </p>
-                <Button href="/shop" variant="outline" onClick={closeCart}>
+                <Button href="/#shop" variant="outline" onClick={closeCart}>
                   {t("browse")}
                 </Button>
               </div>
             ) : (
               <>
-                <ul className="flex-1 divide-y divide-charcoal/10 overflow-auto px-6">
+                <ul className="flex-1 divide-y divide-hairline overflow-auto px-6">
                   {items.map((item) => (
                     <li key={item.productId} className="flex gap-4 py-5">
                       <Link
                         href={`/shop/${item.slug}`}
                         onClick={closeCart}
-                        className="relative h-24 w-20 shrink-0 overflow-hidden bg-sand"
+                        className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden bg-hairline"
                       >
                         {item.image && (
                           <Image
@@ -147,7 +147,7 @@ export function CartDrawer() {
                   ))}
                 </ul>
 
-                <footer className="border-t border-charcoal/10 px-6 py-5">
+                <footer className="border-t border-hairline px-6 py-5">
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-charcoal/70">{t("subtotal")}</span>
                     <span className="font-serif text-xl text-ink">
@@ -158,15 +158,10 @@ export function CartDrawer() {
                     {t("shippingNote")}
                   </p>
                   <div className="mt-4 flex flex-col gap-2">
-                    <Button href="/cart" onClick={closeCart} className="w-full">
+                    <Button href="/cart" onClick={closeCart} className="min-h-btn w-full">
                       {t("viewCart")}
                     </Button>
-                    <Button
-                      href="/cart"
-                      variant="outline"
-                      onClick={closeCart}
-                      className="w-full"
-                    >
+                    <Button type="button" variant="outline" onClick={closeCart} className="w-full">
                       {t("continueShopping")}
                     </Button>
                   </div>

@@ -16,7 +16,9 @@
     "gallery": "Gallery",
     "cart": "Cart ({count})",
     "backToEntry": "Back to the entry — Lights and Vessels",
-    "themeCycle": "Colour theme: {current}. Click for {next}"
+    "themeCycle": "Colour theme: {current}. Click for {next}",
+    "home": "Orot Vekelim — home",
+    "mainNav": "Main navigation"
   },
   "footer": {
     "studioName": "Studio · Lights and Vessels",
@@ -30,7 +32,9 @@
     "copyright": "© {year} Studio Lights and Vessels. All rights reserved.",
     "tagline": "Made with love, one piece at a time.",
     "blogLink": "Blog",
-    "galleryLink": "Gallery"
+    "galleryLink": "Gallery",
+    "copyrightShort": "© {year} Orot Vekelim studio",
+    "returnsShort": "Returns"
   },
   "banner": {
     "ariaLabel": "Studio announcement",
@@ -82,7 +86,19 @@
     "prevPhoto": "Previous photo",
     "nextPhoto": "Next photo",
     "zoomHintIn": "Click the photo to zoom in",
-    "zoomHintOut": "Move to look around · click to zoom out"
+    "zoomHintOut": "Move to look around · click to zoom out",
+    "addToCart": "Add to cart",
+    "added": "Added to cart",
+    "photos": "Product photos",
+    "info": "Product details",
+    "description": "Description",
+    "materialsAndSize": "Materials and size",
+    "care": "Care",
+    "descriptionPlaceholder": "[Item description]",
+    "carePlaceholder": "[Care instructions]",
+    "shippingPlaceholder": "[Shipping, packaging and returns]",
+    "dimsPlaceholder": "[height × width]",
+    "size": "Size"
   },
   "shop": {
     "subtitle": "Handmade, in small batches.",
@@ -182,7 +198,11 @@
   },
   "home": {
     "testimonialsLabel": "What They Say",
-    "testimonials": "Words from Customers"
+    "testimonials": "Words from Customers",
+    "tagline": "Creating peace in your inner space.",
+    "latin": "OROT VEKELIM · DESIGN STUDIO",
+    "heroLabel": "Opening",
+    "priceTbd": "[price]"
   },
   "contact": {
     "label": "Contact",
@@ -202,7 +222,10 @@
     "galleryHeading": "From the Studio",
     "galleryAlt": "A moment from the studio",
     "materialsHeading": "Materials",
-    "processHeading": "Process"
+    "processHeading": "Process",
+    "title": "About",
+    "contact": "Get in touch",
+    "portraitAltPh": "[photo description]"
   },
   "errors": {
     "notFound": "Page Not Found",
@@ -267,6 +290,13 @@
     "empty": "The gallery is filling up soon.",
     "sold": "Sold",
     "project": "Project",
-    "back": "← Back to the gallery"
+    "back": "← Back to the gallery",
+    "designersHeading": "Designers & architects",
+    "designersText": "Working on a space and looking for a piece made just for it? We would love to hear about the project.",
+    "designersLabel": "Collaborations",
+    "emailPh": "[email]",
+    "phonePh": "[phone]",
+    "yearPh": "[year]",
+    "locationPh": "[location]"
   }
 }

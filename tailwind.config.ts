@@ -23,6 +23,11 @@ const config: Config = {
         paper: { DEFAULT: themed("paper"), 2: themed("paper-2") },
         stone: { DEFAULT: themed("stone"), 2: themed("stone-2") },
         "ink-2": themed("ink-2"),
+        // Orot Vekelim design system (storefront)
+        "ink-soft": themed("ink-soft"),
+        "ink-muted": themed("ink-muted"),
+        hairline: themed("hairline"),
+        "on-photo": "#ffffff",
         cobalt: themed("cobalt"),
         moss: themed("moss"),
         ember: themed("ember"),
@@ -45,6 +50,26 @@ const config: Config = {
         serif: ["var(--font-frank)", "Frank Ruhl Libre", "Georgia", "serif"],
         sans: ["var(--font-heebo)", "Heebo", "system-ui", "sans-serif"],
       },
+      // Storefront type scale + layout — tokens live in globals.css (.storefront)
+      fontSize: {
+        title: ["var(--text-title)", { lineHeight: "var(--lh-title)" }],
+        tagline: ["var(--text-tagline)", { lineHeight: "var(--lh-tagline)" }],
+        name: ["var(--text-name)", { lineHeight: "var(--lh-name)" }],
+        price: ["var(--text-price)", { lineHeight: "1.5" }],
+        body: ["var(--text-body)", { lineHeight: "var(--lh-body)" }],
+        ui: ["var(--text-ui)", { lineHeight: "1.5", letterSpacing: "var(--track-ui)" }],
+        meta: ["var(--text-meta)", { lineHeight: "var(--lh-meta)" }],
+      },
+      spacing: {
+        "g-s": "var(--gap-s)",
+        "g-m": "var(--gap-m)",
+        "g-l": "var(--gap-l)",
+        page: "var(--page-margin)",
+        "page-home": "var(--page-margin-home)",
+        header: "var(--header-height)",
+        touch: "var(--touch-min)",
+        btn: "var(--btn-height)",
+      },
       borderRadius: {
         organic: "62% 38% 46% 54% / 60% 56% 44% 40%",
       },
@@ -54,6 +79,8 @@ const config: Config = {
       },
       letterSpacing: {
         wider2: "0.18em",
+        ui: "var(--track-ui)",
+        latin: "var(--track-latin)",
       },
       maxWidth: {
         editorial: "1320px",

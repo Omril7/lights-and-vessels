@@ -326,21 +326,8 @@ export function ProductForm({
               onChange={(e) => set("price", Number(e.target.value))}
               required
             />
-            <Input
-              id="comparePrice"
-              type="number"
-              step="0.01"
-              min="0"
-              label="מחיר לפני הנחה (₪)"
-              value={values.comparePrice ?? ""}
-              onChange={(e) =>
-                set(
-                  "comparePrice",
-                  e.target.value === "" ? null : Number(e.target.value)
-                )
-              }
-              placeholder="ריק = אין מבצע"
-            />
+            {/* No "price before discount": the site shows one price only (design
+                rule). An existing comparePrice is kept on save, just never shown. */}
             <label className="flex items-center gap-2 text-sm text-charcoal">
               <input
                 type="checkbox"

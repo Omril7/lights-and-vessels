@@ -17,7 +17,7 @@ export function Skeleton({
       aria-hidden
       className={cn(
         "relative overflow-hidden",
-        tone === "dark" ? "bg-white/[0.07]" : "bg-sand/70",
+        tone === "dark" ? "bg-white/[0.07]" : "bg-hairline/70",
         "before:absolute before:inset-0 before:-translate-x-full before:animate-shimmer before:bg-gradient-to-r before:from-transparent before:to-transparent motion-reduce:before:hidden",
         tone === "dark" ? "before:via-white/[0.06]" : "before:via-cream/70",
         className

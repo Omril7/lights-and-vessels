@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin";
 import { deleteRemovedImages } from "@/lib/storage";
+import { REQUIRED_KEYS } from "@/lib/site-content-schema";
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +40,13 @@ export async function PUT(req: Request) {
   }
 
   const entries = parsed.data.entries;
+  const missing = entries.filter((e) => REQUIRED_KEYS.includes(e.key) && !e.value_he.trim());
+  if (missing.length > 0) {
+    return NextResponse.json(
+      { error: "Missing required fields", keys: missing.map((e) => e.key) },
+      { status: 400 }
+    );
+  }
 
   const keys = entries.map((e) => e.key);
   const oldRows = await prisma.siteContent.findMany({

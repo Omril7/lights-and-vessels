@@ -7,7 +7,8 @@ import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useTranslations } from "next-intl";
 
 /**
- * Top-of-page announcement banner, content controlled by the artist via
+ * Top-of-page announcement: one quiet line of small ink text on white,
+ * above the header (no strip colour, no dividing line). Content is controlled by the artist via
  * SiteContent (keys: `banner_enabled`, `banner_text`, `banner_link`).
  * Dismissible per-text, scoped to the browser session (sessionStorage):
  *   - A new browser session always shows the banner again.
@@ -43,7 +44,7 @@ export function NavbarBanner({
   };
 
   const Inner = (
-    <span className="text-center text-[0.78rem] font-medium sm:text-sm">
+    <span className="text-center text-meta tracking-ui">
       {text}
     </span>
   );
@@ -56,15 +57,15 @@ export function NavbarBanner({
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden bg-charcoal text-cream"
+          className="overflow-hidden bg-paper text-ink"
           role="region"
           aria-label={t("ariaLabel")}
         >
-          <div className="relative mx-auto flex max-w-editorial items-center justify-center px-10 py-2">
+          <div className="relative flex min-h-touch items-center justify-center px-14">
             {href ? (
               <Link
                 href={href}
-                className="underline-offset-4 transition hover:underline"
+                className="underline underline-offset-[5px] transition-colors hover:text-accent"
               >
                 {Inner}
               </Link>
@@ -75,7 +76,7 @@ export function NavbarBanner({
               type="button"
               onClick={dismiss}
               aria-label={t("closeLabel")}
-              className="absolute end-2 inline-flex h-7 w-7 items-center justify-center rounded-full text-cream/70 transition hover:bg-cream/10 hover:text-cream"
+              className="absolute end-page inline-flex h-11 w-11 items-center justify-center text-ink-soft transition-colors hover:text-accent"
             >
               <XMarkIcon className="h-4 w-4" />
             </button>

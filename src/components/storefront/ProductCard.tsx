@@ -3,14 +3,16 @@
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
-import { formatPrice, localize } from "@/lib/utils";
+import { cn, formatPrice, localize } from "@/lib/utils";
 import type { ProductWithImages } from "@/types";
 import { displayName, isComingSoon, isSoldOut } from "@/lib/product-status";
 
+const SIZES = "(max-width: 899px) 50vw, 33vw";
+
 /**
- * Store card: 4:5 photo, then a hairline, name and price on one row, and a
- * one-line spec underneath. Hover crossfades to the second photo (ideally the
- * same piece, lit).
+ * Store item: a 4:5 photo that swaps to the detail shot on hover / keyboard
+ * focus, then a centred caption — name (serif), detail line, price or בקרוב.
+ * The whole item links to the product page.
  */
 export function ProductCard({
   product,
@@ -20,70 +22,69 @@ export function ProductCard({
   priority?: boolean;
 }) {
   const t = useTranslations("shop");
+  const tHome = useTranslations("home");
   const locale = useLocale();
 
   const name = displayName(product, locale);
-  const materials = localize(product, "materials", locale);
-  const primary = product.images[0]?.url;
-  const secondary = product.images[1]?.url;
+  const detail = localize(product, "materials", locale);
+  const primary = product.images[0];
+  const secondary = product.images[1];
   const comingSoon = isComingSoon(product);
   const soldOut = isSoldOut(product);
-  const onSale = !comingSoon && product.comparePrice != null && product.comparePrice > product.price;
-
-  const detail = [product.isUnique ? t("oneOfAKind") : null, materials || null]
-    .filter(Boolean)
-    .join(" · ");
 
   return (
-    <Link href={`/shop/${product.slug}`} className="group flex flex-col gap-3.5 text-ink">
-      <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+    <Link
+      href={`/shop/${product.slug}`}
+      className="group flex flex-col gap-4 text-ink hover:text-ink focus-visible:outline-offset-4"
+    >
+      <div className="relative aspect-[4/5] overflow-hidden bg-hairline">
         {primary && (
           <Image
-            src={primary}
-            alt={localize(product.images[0], "alt", locale) || name}
+            src={primary.url}
+            alt={localize(primary, "alt", locale) || name}
             fill
             priority={priority}
-            sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw"
-            className={`object-cover saturate-[0.85] transition-opacity duration-700 ease-grace ${
-              secondary ? "group-hover:opacity-0" : ""
-            }`}
+            sizes={SIZES}
+            className={cn(
+              "object-cover",
+              secondary && "group-hover:opacity-0 group-focus-visible:opacity-0"
+            )}
           />
         )}
         {secondary && (
           <Image
-            src={secondary}
+            src={secondary.url}
             alt=""
             aria-hidden
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw"
-            className="object-cover opacity-0 saturate-[0.85] transition-opacity duration-700 ease-grace group-hover:opacity-100"
+            sizes={SIZES}
+            className="object-cover opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
           />
         )}
-        {soldOut && <div className="absolute inset-0 bg-cream/45" aria-hidden />}
       </div>
 
-      <div className="flex items-baseline justify-between gap-3 border-t border-stone pt-3">
-        <span className="text-base transition-colors group-hover:text-accent">{name}</span>
+      <span className="flex flex-col items-center gap-0.5 text-center">
+        <span className="font-serif text-name font-normal">
+          {name}
+        </span>
+        {detail && <span className="text-meta text-ink-soft">{detail}</span>}
         <span
-          className={`shrink-0 text-[0.95rem] font-light ${comingSoon || soldOut ? "text-charcoal/70" : ""}`}
+          className={cn(
+            "mt-0.5 font-serif text-price",
+            (comingSoon || soldOut) && "text-ink-muted"
+          )}
         >
           {comingSoon ? (
             t("comingSoon")
           ) : soldOut ? (
             t("soldOut")
+          ) : product.price > 0 ? (
+            formatPrice(product.price)
           ) : (
-            <>
-              {onSale && (
-                <span className="me-2 text-xs text-charcoal/50 line-through">
-                  {formatPrice(product.comparePrice!)}
-                </span>
-              )}
-              {formatPrice(product.price)}
-            </>
+            tHome("priceTbd")
           )}
         </span>
-      </div>
-      {detail && <span className="-mt-1.5 text-[0.82rem] font-light text-charcoal/80">{detail}</span>}
+      </span>
     </Link>
   );
 }

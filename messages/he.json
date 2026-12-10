@@ -16,7 +16,9 @@
     "gallery": "הגלריה",
     "cart": "עגלה ({count})",
     "backToEntry": "חזרה לכניסה — אורות וכלים",
-    "themeCycle": "ערכת צבעים: {current}. לחיצה מעבירה ל{next}"
+    "themeCycle": "ערכת צבעים: {current}. לחיצה מעבירה ל{next}",
+    "home": "אורות וכלים — דף הבית",
+    "mainNav": "ניווט ראשי"
   },
   "footer": {
     "studioName": "סטודיו · אורות וכלים",
@@ -30,7 +32,9 @@
     "copyright": "© {year} סטודיו אורות וכלים. כל הזכויות שמורות.",
     "tagline": "נוצר באהבה, פריט אחר פריט.",
     "blogLink": "בלוג",
-    "galleryLink": "הגלריה"
+    "galleryLink": "הגלריה",
+    "copyrightShort": "© {year} סטודיו אורות וכלים",
+    "returnsShort": "החזרות"
   },
   "banner": {
     "ariaLabel": "הודעה מהסטודיו",
@@ -82,7 +86,19 @@
     "prevPhoto": "התמונה הקודמת",
     "nextPhoto": "התמונה הבאה",
     "zoomHintIn": "לחיצה על התמונה מגדילה",
-    "zoomHintOut": "הזיזו כדי לראות פרטים · לחיצה מקטינה"
+    "zoomHintOut": "הזיזו כדי לראות פרטים · לחיצה מקטינה",
+    "addToCart": "הוספה לעגלה",
+    "added": "נוסף לעגלה",
+    "photos": "תמונות המוצר",
+    "info": "פרטי המוצר",
+    "description": "תיאור",
+    "materialsAndSize": "חומרים ומידות",
+    "care": "טיפול",
+    "descriptionPlaceholder": "[תיאור הפריט — במילים שלך. שתיים־שלוש שורות על הפמוט, על האריח ועל מה שהוא עושה לחדר.]",
+    "carePlaceholder": "[הוראות טיפול — במילים שלך.]",
+    "shippingPlaceholder": "[זמני משלוח, אריזה והחזרות — במילים שלך.]",
+    "dimsPlaceholder": "[גובה × רוחב]",
+    "size": "מידות"
   },
   "shop": {
     "subtitle": "עבודת יד, במנות קטנות.",
@@ -182,7 +198,11 @@
   },
   "home": {
     "testimonialsLabel": "מה אומרים",
-    "testimonials": "מילים מלקוחות"
+    "testimonials": "מילים מלקוחות",
+    "tagline": "יוצרים שלום בחלל הפנימי שלכם.",
+    "latin": "OROT VEKELIM · DESIGN STUDIO",
+    "heroLabel": "פתיח",
+    "priceTbd": "[מחיר]"
   },
   "contact": {
     "label": "צרו קשר",
@@ -202,7 +222,10 @@
     "galleryHeading": "מתוך הסטודיו",
     "galleryAlt": "רגע מהסטודיו",
     "materialsHeading": "חומרים",
-    "processHeading": "התהליך"
+    "processHeading": "התהליך",
+    "title": "אודות",
+    "contact": "צרו קשר",
+    "portraitAltPh": "[תיאור התמונה — אלון בסדנה]"
   },
   "errors": {
     "notFound": "הדף לא נמצא",
@@ -267,6 +290,13 @@
     "empty": "הגלריה תתמלא בקרוב.",
     "sold": "נמכר",
     "project": "פרויקט",
-    "back": "→ חזרה לגלריה"
+    "back": "→ חזרה לגלריה",
+    "designersHeading": "מעצבים ואדריכלים",
+    "designersText": "עובדים על חלל ומחפשים פריט שנעשה במיוחד בשבילו? נשמח לשמוע על הפרויקט.",
+    "designersLabel": "פרויקטים משותפים",
+    "emailPh": "[אימייל]",
+    "phonePh": "[טלפון]",
+    "yearPh": "[שנה]",
+    "locationPh": "[מיקום]"
   }
 }
