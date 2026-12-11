@@ -33,6 +33,9 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
     );
   }
   const data = parsed.data;
+  // Resolve outside the transaction: it queries via the global client, and with
+  // connection_limit=1 the transaction holds the only connection (deadlock → timeout).
+  const slug = data.slug ? await resolveGallerySlug(data, params.id) : existing.slug;
 
   const project = await prisma.$transaction(async (tx) => {
     await tx.galleryImage.deleteMany({ where: { projectId: params.id } });
@@ -40,7 +43,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
       where: { id: params.id },
       data: {
         ...galleryScalars(data),
-        slug: data.slug ? await resolveGallerySlug(data, params.id) : existing.slug,
+        slug,
         images: galleryImagesCreate(data),
       },
     });
