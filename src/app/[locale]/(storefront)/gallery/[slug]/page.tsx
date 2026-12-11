@@ -34,6 +34,7 @@ export default async function GalleryProjectPage({ params }: { params: { slug: s
 
   const title = localize(project, "title", locale);
   const description = project.description_he ? localize(project, "description", locale) : "";
+  const meta = [localize(project, "location", locale), project.year].filter(Boolean).join(", ");
 
   // Not designed yet: built like the product page — photos, plus a narrow
   // text column that sticks while they scroll.
@@ -41,12 +42,17 @@ export default async function GalleryProjectPage({ params }: { params: { slug: s
     <article className="flex flex-col gap-10 px-page pb-[120px] pt-8 min-[820px]:flex-row-reverse min-[820px]:items-start min-[820px]:gap-16">
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         {project.images.map((img, i) => (
-          <div key={img.id} className="relative aspect-[4/5] w-full overflow-hidden bg-hairline">
+          <div
+            key={img.id}
+            // Never taller than the screen: width is capped at 4/5 of the viewport height.
+            className="relative mx-auto aspect-[4/5] w-full max-w-[calc((100svh_-_4rem)*0.8)] overflow-hidden bg-hairline"
+          >
             <Image
               src={img.url}
               alt={localize(img, "alt", locale) || title}
               fill
               priority={i === 0}
+              quality={90}
               sizes="(max-width: 819px) 100vw, 66vw"
               className="object-cover"
             />
@@ -57,7 +63,7 @@ export default async function GalleryProjectPage({ params }: { params: { slug: s
       <div className="flex min-w-0 flex-col gap-7 min-[820px]:sticky min-[820px]:top-8 min-[820px]:w-[var(--pdp-info-width)] min-[820px]:shrink-0 min-[820px]:pt-6">
         <header className="flex flex-col gap-1.5">
           <h1 className="font-serif text-title font-light">{title}</h1>
-          {project.year && <p className="text-meta text-ink-soft">{project.year}</p>}
+          {meta && <p className="text-meta text-ink-soft">{meta}</p>}
         </header>
 
         {description && (

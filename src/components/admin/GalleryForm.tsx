@@ -14,6 +14,8 @@ export type GalleryFormValues = {
   slug: string;
   description_he: string;
   description_en: string;
+  location_he: string;
+  location_en: string;
   year: number | null;
   published: boolean;
   images: UploadedImage[];
@@ -25,6 +27,8 @@ const EMPTY: GalleryFormValues = {
   slug: "",
   description_he: "",
   description_en: "",
+  location_he: "",
+  location_en: "",
   year: new Date().getFullYear(),
   published: false,
   images: [],
@@ -59,6 +63,8 @@ export function GalleryForm({
       slug: values.slug.trim() || undefined,
       description_he: values.description_he.trim() || null,
       description_en: values.description_en.trim() || null,
+      location_he: values.location_he.trim() || null,
+      location_en: values.location_en.trim() || null,
       year: values.year,
       published: values.published,
       images: values.images,
@@ -165,6 +171,21 @@ export function GalleryForm({
               label="שנה"
               value={values.year ?? ""}
               onChange={(e) => set("year", e.target.value === "" ? null : Number(e.target.value))}
+            />
+            <Input
+              id="location_he"
+              label="מיקום (עברית)"
+              value={values.location_he}
+              onChange={(e) => set("location_he", e.target.value)}
+              placeholder="לא חובה, למשל: חיפה"
+            />
+            <Input
+              id="location_en"
+              label="Location (English)"
+              dir="ltr"
+              value={values.location_en}
+              onChange={(e) => set("location_en", e.target.value)}
+              placeholder="Optional, e.g. Haifa"
             />
             <Input
               id="slug"

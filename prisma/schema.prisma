@@ -99,6 +99,8 @@ model GalleryProject {
   title_en       String?
   description_he String?
   description_en String?
+  location_he    String?
+  location_en    String?
   year           Int?
   published      Boolean        @default(false)
   sortOrder      Int            @default(0)

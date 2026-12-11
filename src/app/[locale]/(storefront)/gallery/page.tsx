@@ -29,6 +29,7 @@ type Entry = {
   image: string | null;
   alt: string;
   title: string;
+  location: string;
   year: number | null;
   kind: "sold" | "project";
   date: Date;
@@ -59,6 +60,7 @@ export default async function GalleryPage() {
       image: p.images[0]?.url ?? null,
       alt: (p.images[0] && localize(p.images[0], "alt", locale)) || localize(p, "title", locale),
       title: localize(p, "title", locale),
+      location: localize(p, "location", locale) || "",
       year: p.year,
       kind: "project" as const,
       date: p.createdAt,
@@ -69,6 +71,7 @@ export default async function GalleryPage() {
       image: p.images[0]?.url ?? null,
       alt: (p.images[0] && localize(p.images[0], "alt", locale)) || displayName(p, locale),
       title: displayName(p, locale),
+      location: "",
       year: p.year,
       kind: "sold" as const,
       date: p.updatedAt,
@@ -76,9 +79,11 @@ export default async function GalleryPage() {
   ].sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || b.date.getTime() - a.date.getTime());
 
   const year = (e: Entry) => (e.year ? String(e.year) : t("yearPh"));
-  // Projects: "[מיקום], [שנה]" — there's no location field yet, so it stays bracketed.
+  // Projects: "location, year"; location is optional.
   const meta = (e: Entry) =>
-    e.kind === "sold" ? `${t("sold")} · ${year(e)}` : `${t("locationPh")}, ${year(e)}`;
+    e.kind === "sold"
+      ? `${t("sold")} · ${year(e)}`
+      : [e.location, year(e)].filter(Boolean).join(", ");
 
   const instagram =
     parseSocialLinks(content.social_links).find((l) => l.platform.toLowerCase() === "instagram")?.url ||

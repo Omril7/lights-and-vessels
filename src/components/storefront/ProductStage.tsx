@@ -23,7 +23,7 @@ export function ProductStage({ images, name }: { images: ProductImage[]; name: s
 
   const [first, ...rest] = images;
 
-  const photo = (img: ProductImage, i: number, sizes: string) => (
+  const photo = (img: ProductImage, i: number, sizes: string, frame = "w-full") => (
     <button
       key={img.id}
       ref={(el) => {
@@ -32,13 +32,14 @@ export function ProductStage({ images, name }: { images: ProductImage[]; name: s
       type="button"
       onClick={() => setIndex(i)}
       aria-label={`${t("openLightbox")} — ${altFor(img)}`}
-      className="relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-hairline"
+      className={`relative block aspect-[4/5] cursor-zoom-in overflow-hidden bg-hairline ${frame}`}
     >
       <Image
         src={img.url}
         alt={altFor(img)}
         fill
         priority={i === 0}
+        quality={90}
         sizes={sizes}
         className="object-cover"
       />
@@ -47,7 +48,8 @@ export function ProductStage({ images, name }: { images: ProductImage[]; name: s
 
   return (
     <section aria-label={t("photos")} className="flex flex-col gap-4">
-      {photo(first, 0, "(max-width: 819px) 100vw, 66vw")}
+      {/* Never taller than the screen: width is capped at 4/5 of the viewport height. */}
+      {photo(first, 0, "(max-width: 819px) 100vw, 66vw", "mx-auto w-full max-w-[calc((100svh_-_4rem)*0.8)]")}
       {rest.length > 0 && (
         <div className="grid grid-cols-2 gap-4">
           {rest.map((img, i) => photo(img, i + 1, "(max-width: 819px) 50vw, 33vw"))}

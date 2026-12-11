@@ -296,7 +296,6 @@
     "designersLabel": "Collaborations",
     "emailPh": "[email]",
     "phonePh": "[phone]",
-    "yearPh": "[year]",
-    "locationPh": "[location]"
+    "yearPh": "[year]"
   }
 }

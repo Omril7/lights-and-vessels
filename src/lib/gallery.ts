@@ -8,6 +8,8 @@ export const galleryProjectSchema = z.object({
   slug: z.string().trim().optional(),
   description_he: z.string().trim().nullable().optional(),
   description_en: z.string().trim().nullable().optional(),
+  location_he: z.string().trim().nullable().optional(),
+  location_en: z.string().trim().nullable().optional(),
   year: z.number().int().min(1900).max(2100).nullable().optional(),
   published: z.boolean().default(false),
   images: z
@@ -23,6 +25,8 @@ export function galleryScalars(data: GalleryProjectInput) {
     title_en: data.title_en || null,
     description_he: data.description_he || null,
     description_en: data.description_en || null,
+    location_he: data.location_he || null,
+    location_en: data.location_en || null,
     year: data.year ?? null,
     published: data.published,
   };

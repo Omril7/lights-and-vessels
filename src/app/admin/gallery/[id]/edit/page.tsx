@@ -24,6 +24,8 @@ export default async function EditGalleryProjectPage({ params }: { params: { id:
           slug: project.slug,
           description_he: project.description_he ?? "",
           description_en: project.description_en ?? "",
+          location_he: project.location_he ?? "",
+          location_en: project.location_en ?? "",
           year: project.year,
           published: project.published,
           images: project.images.map((i) => ({ url: i.url, alt: i.alt_he })),
